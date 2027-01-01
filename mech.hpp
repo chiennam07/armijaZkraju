@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <cctype>
 #include <vector>
 
 struct Card
@@ -7,13 +8,17 @@ struct Card
     int id;
     std::string name;
     int cost;
-    Card* next;
     Card(int I, std::string N, int C)
     {
         id = I;
         name = N;
         cost = C;
-        next = nullptr;
+    }
+    Card(int I)
+    {
+        id = I;
+        name = "";
+        cost = 0;
     }
 };
 
@@ -21,29 +26,33 @@ class Hand
 {
     std::vector<Card> hand;
     public:
-    void insertCard(Card C)
+    //void useCard();
+    //void flipCard();
+    void selectCard(int index)
     {
-        hand.push_back(C);
+        if (hand[index].name == "")
+        {
+            std::cout << "This card does not exist in the hand.";
+            return;
+        }
+        std::cout << hand[index].name;
         return;
     }
     void displayHand()
     {
         for (int i = 0; i < hand.size(); i++)
         {
-            std::cout << hand[i].name << " costs " << hand[i].cost;
+            std::cout << i + 1 << " " + hand[i].name + " costs " << hand[i].cost;
             if (i + 1 != hand.size()) std::cout << "\n";
         }
         return;
     }
-    void showCard();
-    void useCard();
-    void setup(std::vector<Card> C)
+    void insertCard(Card C)
     {
-        //std::vector<Card> temp = *C;
-        for (auto i : C) insertCard(i);
+        hand.push_back(C);
         return;
     }
-    void run()
+    /*void run()
     {
         std::cout << "Bienvenue dans mon jeu vidéo!\n";
         char choice = '0';
@@ -62,5 +71,5 @@ class Hand
             std::cout << "\n";
         } while (choice != 'E');
         std::cout << "Merci de jouer!";
-    }
+    }*/
 };

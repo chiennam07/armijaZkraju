@@ -1,14 +1,14 @@
-#include "mech.hpp"
+#include "library.hpp"
 
 int main()
 {
-    std::vector<Card> C = {
-        {1, "fireball", 5},
-        {2, "blizzard", 3},
-        {3, "invisibility", 6}
-    };
-    Hand H;
-    H.setup(C);
-    H.run();
+    Hand libraryFront;
+    insertFront(&libraryFront);
+    Hand libraryBack;
+    insertBack(&libraryBack);
+    run(libraryFront, libraryBack);
+    /*std::string text = "AGAIN";
+    lowercase(&text);
+    std::cout << text + "\n";*/
     return 0;
 }
