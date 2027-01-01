@@ -1,25 +1,6 @@
-#include "mech.hpp"
+#include "../mechanics/mechPlatform.hpp"
+#include <cctype>
 
-void insertFront(Hand *H)
-{
-    std::vector<Card> C = {
-        {1, "fireball", 5},
-        {2, "blizzard", 3},
-        {3, "invisibility", 6}
-    };
-    for (auto i : C) H->insertCard(i);
-    return;
-}
-void insertBack(Hand *H)
-{
-    std::vector<Card> C = {
-        {1},
-        {2},
-        {3}
-    };
-    for (auto i : C) H->insertCard(i);
-    return;
-}
 void lowercase(std::string *text)
 {
     for (std::string::size_type i = 0; i < text->length(); i++)
@@ -34,21 +15,17 @@ void lowercase(std::string *text)
 void run(Hand HF, Hand HB)
 {
     std::cout << "Bienvenue dans mon jeu vidéo!\n";
-    std::string choice = "0";
+    std::string choice;
     do
     {
+        choice = "0";
         for (int i = 0; i < 10; i++) std::cout << "-";
         std::cout << "\n";
         HF.displayHand();
         std::cout << "\nWhat is your choice? ";
         std::cin >> choice;
         lowercase(&choice);
-            /*switch(choice)
-            {
-                case "Select" : break;
-                case "Exit" : break;
-                default : std::cout << "That is an invalid key!\n";
-            }*/
+
         if (choice == "select")
         {
             int index;

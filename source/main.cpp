@@ -1,4 +1,5 @@
-#include "library.hpp"
+#include "../control/library.hpp"
+#include "../control/simulate.hpp"
 
 int main()
 {
